@@ -1,0 +1,295 @@
+{
+	"info": {
+		"_postman_id": "30c51b9a-2268-4ae3-837f-b49678940dba",
+		"name": "Only Company API",
+		"description": "REST API для получения списка доступных автомобилей для текущего пользователя",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4972213"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('token', response.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"ivan@example.com\",\n    \"password\": \"password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Авторизация пользователя и получение токена"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Выход из системы (удаление токена)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Получение информации о текущем пользователе"
+					},
+					"response": []
+				}
+			],
+			"description": "Эндпоинты для аутентификации"
+		},
+		{
+			"name": "Cars",
+			"item": [
+				{
+					"name": "Get Available Cars",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/cars/available?start_time=2026-12-25 10:00:00&end_time=2026-12-25 12:00:00",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cars",
+								"available"
+							],
+							"query": [
+								{
+									"key": "start_time",
+									"value": "2026-12-25 10:00:00",
+									"description": "Начало поездки (формат: Y-m-d H:i:s)"
+								},
+								{
+									"key": "end_time",
+									"value": "2026-12-25 12:00:00",
+									"description": "Окончание поездки (формат: Y-m-d H:i:s)"
+								},
+								{
+									"key": "car_model_id",
+									"value": "",
+									"description": "Фильтр по модели автомобиля (опционально)",
+									"disabled": true
+								},
+								{
+									"key": "comfort_category_id",
+									"value": "",
+									"description": "Фильтр по категории комфорта (опционально)",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Номер страницы для пагинации (опционально)",
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "15",
+									"description": "Количество элементов на странице (опционально, по умолчанию 15)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Получение списка доступных автомобилей для текущего пользователя на запланированное время поездки с возможностью фильтрации"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Available Cars - With Filters",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/cars/available?start_time=2026-12-25 10:00:00&end_time=2026-12-25 12:00:00&car_model_id=1&comfort_category_id=1&page=1&per_page=15",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"cars",
+								"available"
+							],
+							"query": [
+								{
+									"key": "start_time",
+									"value": "2026-12-25 10:00:00"
+								},
+								{
+									"key": "end_time",
+									"value": "2026-12-25 12:00:00"
+								},
+								{
+									"key": "car_model_id",
+									"value": "1"
+								},
+								{
+									"key": "comfort_category_id",
+									"value": "1"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								}
+							]
+						},
+						"description": "Пример запроса с фильтрами"
+					},
+					"response": []
+				}
+			],
+			"description": "Эндпоинты для работы с автомобилями"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:81",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

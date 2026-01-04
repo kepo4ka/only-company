@@ -1,0 +1,14 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Minimalistic custom styles */
+.sidebar {
+    width: 250px;
+}
+
+.main-content {
+    margin-left: 250px;
+}
+
+.card-stat {
+    border: 1px solid #dee2e6;
+}
